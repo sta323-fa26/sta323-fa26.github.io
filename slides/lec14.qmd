@@ -4,15 +4,9 @@ author: "Dr. Alexander Fisher"
 execute:
   warning: true
 format: 
-    revealjs:
-      smaller: true
+    revealjs
 ---
 
-## Announcements
-
-- Reminder: [project instructions released](/project.html)
-
-# Examples
 
 ## Bradley-Terry model 
 
@@ -23,7 +17,7 @@ format:
 Given two individuals $i$ and $j$ drawn from some population, the Bradley-Terry model estimates the probability that the pairwise comparison $i > j$ turns out true, as
 
 $$
-Pr(i > j) = \frac{p_i}{p_i + p_j},
+Pr(i > j) = \dfrac{p_i}{p_i + p_j},
 $$
 
 where $p_i$ is a positive real-valued score assigned to individual i. The comparison $i > j$ can be read as "$i$ is preferred to $j$", "$i$ ranks higher than $j$", or "$i$ beats $j$", depending on the application.
@@ -33,7 +27,7 @@ where $p_i$ is a positive real-valued score assigned to individual i. The compar
 <!-- In some settings, you may see written $p_i = e^{\beta_i}$ so that -->
 
 <!-- $$ -->
-<!-- Pr(i > j) = \frac{e^{\beta_i}}{e^{\beta_i} + e^{\beta_j}}. -->
+<!-- Pr(i > j) = \dfrac{e^{\beta_i}}{e^{\beta_i} + e^{\beta_j}}. -->
 <!-- $$ -->
 <!-- . . .  -->
 
@@ -43,7 +37,7 @@ where $p_i$ is a positive real-valued score assigned to individual i. The compar
 
 One popular application of the Bradley-Terry model is ranking sports teams. We are interested modeling the **outcome** of previous match ups.
 
-### Example data:
+#### Example data:
 
 
 ```{r}
@@ -59,29 +53,33 @@ library(tidyverse)
 
 All 1230 regular season NBA games (82 games per team, 30 teams: 82 * 30 /2) from 2015-2016.[^1]
 
+::: panel-tabset
+
+## glimpse
 ```{r}
 #| echo: false
 #| warning: false
 NBA = read_csv("../data/NBA_1516.csv")
 glimpse(NBA)
 ```
-**Code book:**
+
+## codebook
 
 - `Home`: unique id for home team
 - `Away`: unique id for away team
 - `Y`: whether the home team won (1) or lost (0)
 
-::: {.fragment}
+## load data
 
 Read in this data:
 
 ```{r}
 #| eval: false
-NBA = read_csv("https://sta323-sp23.github.io/data/NBA_1516.csv")
-team_id = read_csv("https://sta323-sp23.github.io/data/teams.csv")
+NBA = read_csv("https://sta323-fa26.github.io/data/NBA_1516.csv")
+team_id = read_csv("https://sta323-fa26.github.io/data/teams.csv")
 ```
 
-[^1]: data sourced from [Dr. Zhou Fan's inference course here](https://web.stanford.edu/class/stats200/index.html)
+<!-- [^1]: data sourced from [Dr. Zhou Fan's inference course here](https://web.stanford.edu/class/stats200/index.html) -->
 
 :::
 
@@ -90,11 +88,11 @@ team_id = read_csv("https://sta323-sp23.github.io/data/teams.csv")
 The most basic Bradley-Terry model does not account for ties, which is fine for our basketball example. However, it would be nice to model and assess the contribution of home-court advantage.
 
 $$
-\text{Pr(i beats j at home)} = \frac{\theta p_i}{\theta p_i + p_j}
+\text{Pr(i beats j at home)} = \dfrac{\theta p_i}{\theta p_i + p_j}
 $$
 
 $$
-\text{Pr(i loses to j at home)} = \frac{p_j}{\theta p_i + p_j}.
+\text{Pr(i loses to j at home)} = \dfrac{p_j}{\theta p_i + p_j}.
 $$
 
 Here, $\theta \in \mathbb{R}^+$ corresponds to home-court advantage.
@@ -114,8 +112,8 @@ Here, $\theta \in \mathbb{R}^+$ corresponds to home-court advantage.
 Let $a_{ij}$ be the number of times team $i$ beats team $j$ at home and let $b_{ij}$ be the number of times team $i$ loses to team $j$ at home.  Assuming all the games are independent, we write the log-likelihood of the Bradley Terry model with home-court advantage,
 
 $$
-\log L(\mathbf{p}, \theta) = \sum_{i} \sum_{j} a_{ij} \log \left( \frac{\theta p_i}{\theta p_i + p_j} \right)
-+ b_{ij} \log \left(\frac{p_j}{\theta p_i + p_j} \right)
+\log L(\mathbf{p}, \theta) = \sum_{i} \sum_{j} a_{ij} \log \left( \dfrac{\theta p_i}{\theta p_i + p_j} \right)
++ b_{ij} \log \left(\dfrac{p_j}{\theta p_i + p_j} \right)
 $$
 
 ::: {.fragment}
@@ -157,13 +155,13 @@ Hint for algebra: $\sum_i w_i \log p_i= \sum_i \sum_j \left[a_{ij} \log p_i + b_
 
 $$
 - \log (\theta p_i + p_j) \geq - \log (\theta_n p_{ni} + p_{nj}) - 
-\frac{(\theta p_i + p_j) - (\theta_n p_{ni} + p_{nj})}{\theta_n p_{ni} + p_{nj}}
+\dfrac{(\theta p_i + p_j) - (\theta_n p_{ni} + p_{nj})}{\theta_n p_{ni} + p_{nj}}
 $$
 If we instead subtract the RHS, we are subtracting something 'smaller' from our log-likelihood. In other words, the log-likelihood dominates $g$ where 
 
 $$
 g(\mathbf{p}, \theta | \mathbf{p}_n, \theta_n) = h \log \theta + \sum_i w_i\log p_i - \sum_i \sum_j
-\frac{(a_{ij} + b_{ij}) (\theta p_i + p_j)}{\theta_n p_{ni} + p_{nj}}
+\dfrac{(a_{ij} + b_{ij}) (\theta p_i + p_j)}{\theta_n p_{ni} + p_{nj}}
 $$
 where we've dropped the irrelevant constant.
 
@@ -178,15 +176,15 @@ Now we can optimize our surrogate $g$, instead of the objective function by sett
 To proceed, update
 
 $$
-\theta_{n + 1} = \frac{h}{\sum_i \sum_j \frac{p_{ni}(a_{ij} + b_{ij})}{\theta_n p_{ni} + p_{nj}}}
+\theta_{n + 1} = \dfrac{h}{\sum_i \sum_j \dfrac{p_{ni}(a_{ij} + b_{ij})}{\theta_n p_{ni} + p_{nj}}}
 $$
 
 and then update each
 
 $$
-p_{n+1, i} = \frac{w_i}{
-\sum_j \frac{\theta_{n+1}(a_{ij} + b_{ij})}{\theta_{n+1} p_{ni} + p_{nj}}
-+ \sum_j \frac{(a_{ji} + b_{ji})}{\theta_{n+1} p_{nj} + p_{ni}}
+p_{n+1, i} = \dfrac{w_i}{
+\sum_j \dfrac{\theta_{n+1}(a_{ij} + b_{ij})}{\theta_{n+1} p_{ni} + p_{nj}}
++ \sum_j \dfrac{(a_{ji} + b_{ji})}{\theta_{n+1} p_{nj} + p_{ni}}
 }.
 $$
 
@@ -200,8 +198,6 @@ $$
 - Show the "ascent" property of the Minorize-Maximize algorithm algebraically.
 
 ## Exercise
-
-To be completed in the next lab... but we'll get started in class:
 
 Implement the MM algorithm as described on the previous slide for the NBA data. Your implementation should be able to be adapted to another data set of identical construction (i.e. don't hard-code values).
 
