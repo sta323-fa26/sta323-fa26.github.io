@@ -88,7 +88,7 @@ schedule %>%
 | 14 | Tue Nov 24 | MM principles | [💻](/slides/lec13.html) | project workday |  |
 |  | Thu Nov 26 | NO CLASS |  |  |  |
 | 15 | Tue Dec 01 | project presentations |  |  | fp presentations |
-|  | Thu Dec 03 |  |  |  |  |
+|  | Thu Dec 03 | MM example | [💻](/slides/lec14.html) |  |  |
 
 <!-- | Week | Date | Topic | Notes | Lab | Project | -->
 

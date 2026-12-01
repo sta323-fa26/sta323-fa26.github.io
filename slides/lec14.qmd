@@ -83,7 +83,7 @@ team_id = read_csv("https://sta323-fa26.github.io/data/teams.csv")
 
 :::
 
-## Bradley-Terry with home-court advantage
+## BT with home-court advantage
 
 The most basic Bradley-Terry model does not account for ties, which is fine for our basketball example. However, it would be nice to model and assess the contribution of home-court advantage.
 
@@ -131,27 +131,27 @@ $$
 
 
 
-Hint for algebra: $\sum_i w_i \log p_i= \sum_i \sum_j \left[a_{ij} \log p_i + b_{ij} \log p_j \right]$. To see this derived in extra detail, see [here](#algebra-trick).
+See [algebra trick](#algebra-trick) for a hint.
 
 :::
 
-::: {.fragment}
+<!-- ::: {.fragment} -->
 
-#### Reminder
+## Reminder
 
 - We are interested in estimating the home-court advantage parameter $\theta$ and team ranking parameters $\mathbf{p} = \{p_1, \ldots, p_n\}$ where $n$ is the total number of teams. The team with the largest $\hat{p_i}$ will be the best team.
 
+<!-- ::: -->
+
+::: callout-note
+## Notice
+- The team rank parameter $\mathbf{p}$ is invariant to re-scaling in the log-likelihood. In other words, we can scale all $p_i$ by a constant and obtain the same rank order of the estimates. Without loss of generality, we can set $p_1$ = c and then all other team rankings will be defined relative to the first team. This "eliminates" 1 model parameter.
 :::
 
-## Minorize-maximize the likelihood
 
-#### Notice
+##  Minorize-maximize the likelihood
 
-- As a side note, notice that the team rank parameter $\mathbf{p}$ is invariant to re-scaling in the log-likelihood. In other words, we can scale all $p_i$ by a constant and obtain the same rank order of the estimates. Without loss of generality, we can set $p_1$ = c and then all other team rankings will be defined relative to the first team. This is a way we can eliminate 1 degree of freedom in our model parameters.
-
-::: {.fragment}
-
-#### By the supporting line minorization
+By the supporting line minorization
 
 $$
 - \log (\theta p_i + p_j) \geq - \log (\theta_n p_{ni} + p_{nj}) - 
@@ -165,13 +165,11 @@ g(\mathbf{p}, \theta | \mathbf{p}_n, \theta_n) = h \log \theta + \sum_i w_i\log 
 $$
 where we've dropped the irrelevant constant.
 
-:::
-
 ## Iterate
 
 Now we can optimize our surrogate $g$, instead of the objective function by setting the $\nabla g = 0$. The $\theta p_i$ term prevents direct optimization. Instead, we perform cyclic block ascent. That is, we update $\theta$ holding $\mathbf{p}$ fixed and we update each $p_i$ holding all other parameters fixed.
 
-. . .
+## Cyclic block ascent
 
 To proceed, update
 
@@ -190,12 +188,12 @@ $$
 
 **Crucially** cyclic block ascent preserves the ascent property, that is, for objective function $f$, iterates $f(x_{n+1}) \geq f(x_n)$ when $g$ minorizes $f$.
 
+::: fragment 
+- Can you show the ascent property of the minorize-maximize algorithm algebraically?
+:::
+<!-- #### Check your understanding -->
 
-. . . 
-
-#### Check your understanding
-
-- Show the "ascent" property of the Minorize-Maximize algorithm algebraically.
+<!-- - Show the "ascent" property of the Minorize-Maximize algorithm algebraically. -->
 
 ## Exercise
 
@@ -211,7 +209,9 @@ Content of this lecture based on chapter 1 of Dr. Ken Lange's *MM Optimization A
 
 > Lange, Kenneth. MM Optimization Algorithms. Society for Industrial and Applied Mathematics, 2016.
 
-## Algebra trick{#algebra-trick}
+Data for the exercise sourced from [Dr. Zhou Fan's inference course here](https://web.stanford.edu/class/stats200/index.html)
+
+## Algebra trick part i{#algebra-trick}
 
 $$
 \begin{aligned}
@@ -225,6 +225,13 @@ So we have,
 $$
 \sum_i \alpha_i \log p_i + \sum_j \beta_j \log p_j
 $$
+
+## Algebra trick part ii
+
+$$
+\sum_i \alpha_i \log p_i + \sum_j \beta_j \log p_j
+$$
+
 Since $i$ and $j$ are both summations from $1$ to $n$, where $n$ is the number of teams, we can equivalently write these with the same index:
 
 $$
