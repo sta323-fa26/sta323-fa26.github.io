@@ -51,7 +51,7 @@ library(tidyverse)
 
 ```
 
-All 1230 regular season NBA games (82 games per team, 30 teams: 82 * 30 /2) from 2015-2016.[^1]
+All 1230 regular season NBA games (82 games per team, 30 teams: 82 * 30 /2) from 2015-2016.
 
 ::: panel-tabset
 
